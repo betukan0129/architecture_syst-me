@@ -21,8 +21,11 @@ void decouper(char* ligne, char** argv, int* nb_mots) {
     
 }
 void ecrire_log(char* argv, char* type, int code_retour){
-    char* date = "rien pour le moment";
-    FILE* fp = fopen("fichier_log.txt", "a");
+    time_t t = time(NULL);
+    struct tm* currTime = localtime(&t);
+    char* date[30]; //taille arbitraire, suffisamment grande pour enregistrer la date
+    strftime(date, sizeof(date), "%a-%d-%b-%Y -- %H:%M:%S", currTime);
+    FILE* fp = fopen("log.txt", "a");
     fprintf(fp, "%s - %s - %s - %d\n", date, argv, type, code_retour);
     fclose(fp);
 
