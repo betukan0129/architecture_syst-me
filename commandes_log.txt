@@ -2,6 +2,8 @@ Réflexions sur les commandes de log (à tester dans le code complet/semi-comple
 
 -à appeler après chaque exécution d'une commande (dans le bloc conditionnel)
 
+-besoin d'un buffer pour écrire dedans -> faire des strcat (concaténation)
+
 -récupérer date d'exécution de la commande -> besoin de time.h (commande ctime permet de récupérer chaîne lisible)
 format avec ctime : Jou Moi JJ HH:MM:SS AAAA
 ou utiliser strftime pour choisir soi-même format
@@ -10,6 +12,10 @@ ou utiliser strftime pour choisir soi-même format
 
 -récupérer type commande -> tableaux pour commandes internes et externes, écrire "INTERNE" ou "EXTERNE" selon commande exécutée
 
--récupérer code de retour -> ??
+-récupérer code de retour -> sauvegarder exécution fonction sur un int.
+
+-penser à terminer buffer par un "\n" (pour pas que ce soit indéchiffrable)
 
 -écrire dans log.txt -> ne pas écrire par dessus lignes existantes -> ouvrir en mode append (option "a")
+
+-fermer log.txt puis reset buffer -> évite doublons de logs + que ça devienne extrêmement long 
