@@ -61,3 +61,36 @@ void executer_echo(char** argv, int* argc){
     }
     printf("\n");
 }
+
+
+
+//Partie pour exécuter la commande dans le fils
+//NON FINI, IL RESTE LA GESTION DES ERREURS A FAIRE + changer selon variables des fonctions précédentes
+
+int execute_commande_fils(int argc, char** argv){
+    /*
+    Creer un fils
+    Le fils exécute la commande
+    Le père attends le fils
+    */
+
+    pid_t mon_pid = fork();
+
+    if(mon_pid < 0){
+        printf("Erreur\n");
+        exit(1);
+    }
+        
+    if(mon_pid == 0){
+        printf("Je suis le fils \n");
+    
+        execvp(argv[0], argv);
+    }
+
+    else{
+        wait(NULL);
+        printf("Je suis le père\n");
+    }
+
+    return 0;
+}
