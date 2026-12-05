@@ -1,12 +1,12 @@
 #include "Fonctions.h"
-#include <stdio.h>     // printf, fprintf, perror, FILE, fopen, fclose
-#include <stdlib.h>    // malloc, free, exit, getenv
-#include <string.h>    // strtok, strcmp, strlen
-#include <unistd.h>    // fork, execvp, chdir, getcwd
-#include <sys/wait.h>  // waitpid, WIFEXITED, WEXITSTATUS
-#include <sys/types.h> // pid_t
-#include <errno.h>     // errno (détail des erreurs système)
-#include <time.h>      // time, localtime, strftime (pour le log)
+#include <stdio.h>
+#include <stdlib.h>   
+#include <string.h>    
+#include <unistd.h>   
+#include <sys/wait.h>  
+#include <sys/types.h> 
+#include <errno.h>    
+#include <time.h>      
 
 void decouper(char* ligne, char** argv, int* nb_mots) {
     *nb_mots = 0;
@@ -17,41 +17,78 @@ void decouper(char* ligne, char** argv, int* nb_mots) {
         (*nb_mots)++;
         mot = strtok(NULL, " \n");
     }
-    argv[(*nb_mots) +1] = NULL;  
+    argv[(*nb_mots)] = NULL;  
     
 }
 void ecrire_log(char* argv, char* type, int code_retour){
+    static char repertoire_log[1024] = "";
+    static int initialise = 0;
+
+    if(!initialise){
+        getcwd(repertoire_log, sizeof(repertoire_log));
+        initialise = 1;
+    }
+
     time_t t = time(NULL);
     struct tm* currTime = localtime(&t);
-    char* date[30]; //taille arbitraire, suffisamment grande pour enregistrer la date
+    char date[30];
     strftime(date, sizeof(date), "%a-%d-%b-%Y -- %H:%M:%S", currTime);
-    FILE* fp = fopen("log.txt", "a");
+
+    char chemin_log[1100];
+    snprintf(chemin_log, sizeof(chemin_log), "%s/log.txt", repertoire_log);
+
+    FILE* fp = fopen(chemin_log, "a");
+    if(fp == NULL){
+        perror("fopen log.txt");
+        return;
+    }
     fprintf(fp, "%s - %s - %s - %d\n", date, argv, type, code_retour);
     fclose(fp);
-
-
 }
+
 void executer_pwd(char* path, char** argv, int* argc){
     if (*argc > 1) {
         printf("pwd: option(s) ignorée(s)\n");
-        ecrire_log("pwd", "commande interne", 0);
+        ecrire_log(argv[0], "Commande interne", 0);
     }
     
     if (getcwd(path, 1024) != NULL) {
         printf("%s\n", path);
-        ecrire_log("pwd", "commande interne", 1);
+        ecrire_log(argv[0], "Commande interne", 1);
     } else {
         perror("pwd");
-        ecrire_log("pwd", "commande interne", 0);
+        ecrire_log(argv[0], "Commande interne", 0);
+    }
+}   
+void executer_cd(char** argv){
+    if (argv[1] == NULL)
+    {
+        
+        ecrire_log("cd", "commmande interne", 0);
+        chdir(getenv("HOMEPATH"));
+    }
+    else{
+        if (chdir(argv[1]) == -1)
+        {
+            printf("No such a file or directory : %s \n", argv[1]);
+            ecrire_log(argv[0], "commmande interne", -1);
+        }
+        else 
+        {
+            ecrire_log(argv[0], "commmande interne", 0);
+        }
+        
+        
+        
     }
     
     
+} 
     
 
-}
+
 void commande_introuvable(char* ligne,int code_retour){
-    ecrire_log(ligne, "Ce n'est pas une commande",0);
-    printf("Commande introuvable \n");
+    printf("Commande introuvable : %s \n", ligne);
 
 }
 
@@ -60,6 +97,7 @@ void executer_echo(char** argv, int* argc){
         printf("%s ", argv[i]);
     }
     printf("\n");
+    ecrire_log(argv[0], "Commande interne", 0);
 }
 
 
@@ -78,20 +116,25 @@ int execute_commande_fils(int argc, char** argv){
 
    if(mon_pid < 0){
       perror("Erreur lors de la création du fils");
+      return 1;
    }
         
    if(mon_pid == 0){
-      printf("Je suis le fils \n");
+      //printf("Je suis le fils \n");
     
-      execvp(argv[0], argv);
+      if (execvp(argv[0], argv)==-1){
+        //s'il y a une erreur, cette ligne s'affiche. sinon, elle sera ignorée
+        ecrire_log(argv[0],"Commande introuvable", -1);
+        return 1;
+      }
+      
 
-      //s'il y a une erreur, cette ligne s'affiche. sinon, elle sera ignorée
-      fprintf(stderr, "commande introuvable : %s\n", argv[0]);
+      
    }
 
    else{
       waitpid(mon_pid, NULL, 0);
-      printf("Je suis le père\n");
+      ecrire_log(argv[0],"Commmande externe", 0);
    }
 
    return 0;
