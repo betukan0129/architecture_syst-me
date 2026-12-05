@@ -13,8 +13,17 @@ Notre équipe est composée de BUCAILLE Victor, KALKAN Beytullah et POTEL Cyriaq
 Développement :
 
 (Parler de qui à fait quoi)
+Beytullah était en charge de réaliser les commndes internes ainsi que la récupération de la ligne du shell tapé par l'utilisateur
+
+Victor était en charge de réaliser les commandes externes avec le fork, exec, etc..
+
+Cyriaque finalisais le projet avec le diagramme d'activité.
 
 (Expliquer les choix pour vos fonctions)
+
+Beytullah : Pour réaliser ma partie j'ai utilisé différents fonctions dont le getline pour obtenir le saisit de l'utilisateur, strtok pour récupérer cette ligne en tableau de mots (le premier
+étant une potentielle commande et le reste un (des) argument(s), et strcmp pour comparer le premier mot avec les commandes internes (nous permettant de savoir si c'est une commande interne). On a également utilisé fopen,fprintf
+et fclose pour écrire dans un fichier txt l'historique des saisis/exécutions des commandes et/ou arguments.
 
 (Intégrer le diagramme d'activité, qui est très probablement améliorable)
 
