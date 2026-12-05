@@ -1,0 +1,31 @@
+Rapport de projet : Mini-Shell
+
+(Je vais laisser des notes entre parenthèses comme ce document n'a pas pour objectif d'être le rapport complet, pour donner des idées de ce qui doit être abordé dans les parties manquantes / si je ne sais pas comment bien formuler quelque chose. Libre à vous de reformuler le contenu de ce document si vous pensez que certaines tournures de phrases peuvent être améliorées. Je m'appuie beaucoup sur le document d'aide d'écriture de rapports laissé par M.Weinberg, trouvable dans le rendu du projet d'Architecture Système si mes souvenirs sont bons.)
+
+Introduction : 
+
+L'objectif de ce projet est de créer notre propre version "simplifiée" d'un interpréteur de commandes.
+
+Cet interpréteur de commandes doit être réalisé uniquement à l'aide du langage C. (Je ne sais pas comment formuler les attentes.)
+
+Notre équipe est composée de BUCAILLE Victor, KALKAN Beytullah et POTEL Cyriaque. Nous avons travaillé indépendamment sur nos machines, et mis en commun notre avancement régulièrement sur un dépôt GitHub.
+
+Développement :
+
+(Parler de qui à fait quoi)
+
+(Expliquer les choix pour vos fonctions)
+
+(Intégrer le diagramme d'activité, qui est très probablement améliorable)
+
+Pour la fonction de sauvegarde dans le log :
+Ouverture du fichier en mode "append" pour ne pas supprimer les lignes enregistrées précédemment. Cela inclue les lignes d'un lancement antérieur du programme.
+
+
+Conclusion : 
+
+Gain d'expérience : plus grande compréhension sur la manipulation des forks et l'exécution de commandes systèmes depuis un programme C.
+
+Application à de nouveaux contextes : (0 idée là dessus, je ne vois pas vraiment où ça peut être réutilisé)
+
+Suite à donner : implémenter la gestion des opérateurs '>', '<' et '|'. implémenter la gestion du raccourci de copie Ctrl+C. implémenter un système d'historique… (je ne cite ici que ce qui est mentionné comme bonus dans le sujet, si vous en voyez d'autres vous pouvez le mettre?
