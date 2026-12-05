@@ -1,7 +1,7 @@
 #include "Fonctions.h"
-#include <stdio.h>   // printf (prompt), getline (lecture de ligne)
-#include <stdlib.h>  // exit, EXIT_SUCCESS
-#include <string.h>  // strcmp (tester cmd.nom contre "cd", "exit"...)
+#include <stdio.h>   
+#include <stdlib.h> 
+#include <string.h>  
 
 
 int main(){
@@ -25,48 +25,32 @@ int main(){
             // Commande interne
             if (strcmp(argv[0], "exit") == 0)
                 {
-                
-                ecrire_log(ligne, "commande interne",1);
-                break;
-
+                ecrire_log(ligne, "commande interne",0);
+                exit(1);
                 }
             else if (strcmp(argv[0], "pwd") == 0)
                 {
                 executer_pwd(repertoire, argv, &argc);
             }
                 
-            if (strcmp(argv[0], "echo") == 0)
-                {
+            else if (strcmp(argv[0], "echo") == 0)
+            {
                 executer_echo(argv,&argc);
-                }
-            
-            /*if (strcmp(argv[0], "cd ") == 0)
-                {
-                executer_cd(argv, &argc);
-                }*/
-            
+            }
+            else if (strcmp(argv[0], "cd") == 0)
+            {
+                executer_cd(argv);
+            }
             // Commande interne
-
-        else{
-            commande_introuvable(ligne,0);
+            else if (execute_commande_fils(argc, argv) != 0){
+            commande_introuvable(ligne,1);
             free(ligne);
         }
-
         }
-
         // Sinon on continue 
         else{
-            
-            
             continue;
         }
-
-
     }
-   
-    
-   
-
-
   
 }
