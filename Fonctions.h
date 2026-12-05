@@ -1,12 +1,12 @@
 
-#include <stdio.h>     // printf, fprintf, perror, FILE, fopen, fclose
-#include <stdlib.h>    // malloc, free, exit, getenv
-#include <string.h>    // strtok, strcmp, strlen
-#include <unistd.h>    // fork, execvp, chdir, getcwd
-#include <sys/wait.h>  // waitpid, WIFEXITED, WEXITSTATUS
-#include <sys/types.h> // pid_t
-#include <errno.h>     // errno (détail des erreurs système)
-#include <time.h>      // time, localtime, strftime (pour le log)
+#include <stdio.h>     
+#include <stdlib.h>    
+#include <string.h>   
+#include <unistd.h>    
+#include <sys/wait.h>  
+#include <sys/types.h>
+#include <errno.h>    
+#include <time.h>     
 
 
 void decouper(char* ligne, char** argv, int* nb_mots); 
@@ -16,3 +16,5 @@ void ecrire_log(char* argv, char* type, int code_retour);
 void executer_pwd(char* path, char** argv, int* argc);
 void commande_introuvable(char* ligne, int code_retour);
 void executer_echo(char** argv, int* argc);
+int execute_commande_fils(int argc, char** argv);
+void executer_cd(char** argv);
