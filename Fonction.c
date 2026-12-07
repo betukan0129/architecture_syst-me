@@ -122,10 +122,10 @@ int execute_commande_fils(int argc, char** argv){
    if(mon_pid == 0){
       //printf("Je suis le fils \n");
     
-      if (execvp(argv[0], argv)==-1){
+      if (execvp(argv[0], argv) == -1){
         //s'il y a une erreur, cette ligne s'affiche. sinon, elle sera ignorée
         ecrire_log(argv[0],"Commande introuvable", -1);
-        return 1;
+        exit(1);
       }
       
 
