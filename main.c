@@ -27,7 +27,7 @@ int main(){
 
         if (argc > 0) {
             if (strcmp(argv[0], "exit") == 0) {
-                ecrire_log("exit", "INTERNE", 1);
+                ecrire_log("exit", "interne", 1);
                 free(ligne);
                 exit(1);
             }
