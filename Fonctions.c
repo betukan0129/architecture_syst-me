@@ -103,7 +103,6 @@ void executer_echo(char** argv, int* argc){
 
 
 //Partie pour exécuter la commande dans le fils
-//NON FINI, IL RESTE LA GESTION DES ERREURS A FAIRE + changer selon variables des fonctions précédentes
 
 int execute_commande_fils(int argc, char** argv){
    /*
@@ -111,31 +110,31 @@ int execute_commande_fils(int argc, char** argv){
       Le fils exécute la commande
       Le père attends le fils
    */
+   
+    pid_t mon_pid = fork();
 
-   pid_t mon_pid = fork();
+    if (mon_pid < 0) {
+        perror("Erreur lors de la création du fils");
+        ecrire_log(argv[0], "EXTERNE", -1);
+        return 1;
+    }
 
-   if(mon_pid < 0){
-      perror("Erreur lors de la création du fils");
-      return 1;
-   }
-        
-   if(mon_pid == 0){
-      //printf("Je suis le fils \n");
-    
-      if (execvp(argv[0], argv) == -1){
-        //s'il y a une erreur, cette ligne s'affiche. sinon, elle sera ignorée
-        ecrire_log(argv[0],"Commande introuvable", -1);
-        exit(1);
-      }
-      
-
-      
-   }
+    if (mon_pid == 0) {
+        //printf("Je suis le fils \n");
+       
+        //execvp(argv[0], argv);
+         if (execvp(argv[0], argv) == -1){
+           //s'il y a une erreur, cette ligne s'affiche. sinon, elle sera ignorée
+           ecrire_log(argv[0],"Commande introuvable", -1);
+           exit(1);
+         }
+    }
 
    else{
-      waitpid(mon_pid, NULL, 0);
-      ecrire_log(argv[0],"Commmande externe", 0);
+      int statut;
+       waitpid(mon_pid, &statut, 0);
+       ecrire_log(argv[0], "Commmande externe", 0);
    }
-
-   return 0;
+   
+    return 0;
 }
