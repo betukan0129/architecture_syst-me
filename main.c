@@ -5,7 +5,7 @@
 
 
 int main(){
-    char* path;
+    char* path[1024];
     while(1){
 
         // On récupère la ligne saisit par l'user
