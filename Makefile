@@ -1,9 +1,9 @@
 
 e.exe : main.o fonctions.o
-	gcc -o e.exe main.o Fonction.o
+	gcc -o e.exe main.o fonctions.o
 
-fonctions.o : Fonction.c
-	gcc -c Fonction.c
+fonctions.o : Fonctions.c
+	gcc -c Fonctions.c
 
 main.o: main.c
 	gcc -c main.c
